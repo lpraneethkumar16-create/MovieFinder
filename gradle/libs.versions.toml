@@ -1,0 +1,39 @@
+# Version catalog: ONE place for every dependency version.
+# Interview point: avoids version drift across modules, gives type-safe accessors (libs.hilt.android).
+[versions]
+# AndroidX versions are pinned to releases that compile against API 36 (the SDK installed here).
+# Newer ones (core 1.18+, Compose 2026.x, lifecycle 2.11+) need compileSdk 36.1 or 37.
+agp = "9.5.3"
+kotlin = "2.5.0"
+ksp = "2.3.15"
+hilt = "2.61"
+# Hilt 2.61 ships kotlin-metadata-jvm 2.3.21, which can only read Kotlin metadata up to 2.4.
+# We compile with Kotlin 2.5, so we give Hilt's processor a newer reader (see app/build.gradle.kts).
+kotlinMetadataJvm = "2.5.0"
+coreKtx = "1.17.0"
+lifecycle = "2.9.4"
+activityCompose = "1.11.0"
+composeBom = "2025.09.01"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Compose: the BOM pins compatible versions, so individual compose libs have no version.
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlinMetadataJvm" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+# AGP 9 has Kotlin built in, so there is no "org.jetbrains.kotlin.android" plugin any more.
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
