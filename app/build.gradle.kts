@@ -7,14 +7,14 @@ plugins {
     alias(libs.plugins.hilt)           // Hilt Gradle plugin: rewrites @AndroidEntryPoint classes
 }
 
-// Read the TMDB token from local.properties (git-ignored), so the secret never reaches GitHub.
+// Read the OMDb API key from local.properties (git-ignored), so the secret never reaches GitHub.
 // Interview point: this keeps the key out of source control. It is still inside the APK,
 // so for a real product you'd proxy through your own backend; for a demo this is the standard approach.
 val localProps = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
-val tmdbToken: String = localProps.getProperty("TMDB_ACCESS_TOKEN") ?: ""
+val omdbApiKey: String = localProps.getProperty("OMDB_API_KEY") ?: ""
 
 android {
     namespace = "com.praneeth.moviefinder"
@@ -27,8 +27,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        // Becomes BuildConfig.TMDB_ACCESS_TOKEN, read by the auth interceptor in Layer 2.
-        buildConfigField("String", "TMDB_ACCESS_TOKEN", "\"$tmdbToken\"")
+        // Becomes BuildConfig.OMDB_API_KEY, added to every request by an interceptor in Layer 2.
+        buildConfigField("String", "OMDB_API_KEY", "\"$omdbApiKey\"")
     }
 
     buildTypes {
@@ -61,6 +61,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.hilt.android)
+    implementation(libs.androidx.work.runtime.ktx)
     ksp(libs.hilt.compiler)
     // Upgrades the metadata reader inside Hilt's processor so it understands Kotlin 2.5 classes.
     // Remove once a newer Hilt release ships an updated kotlin-metadata-jvm.
