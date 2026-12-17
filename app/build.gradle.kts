@@ -60,6 +60,11 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
+    implementation(libs.gson)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging.interceptor)
+
     implementation(libs.hilt.android)
     implementation(libs.androidx.work.runtime.ktx)
     ksp(libs.hilt.compiler)
