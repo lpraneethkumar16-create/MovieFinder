@@ -14,7 +14,6 @@ coreKtx = "1.17.0"
 lifecycle = "2.9.4"
 activityCompose = "1.11.0"
 composeBom = "2025.09.01"
-workRuntimeKtx = "2.10.1"
 # Networking: Retrofit 3.0.0 (stable since May 2025; same API as 2.x, but built on OkHttp 4.12 instead of the
 # end-of-life OkHttp 3.14 that Retrofit 2.11 pulls in). Gson and OkHttp are pinned to the exact versions
 # Retrofit 3.0.0 / converter-gson 3.0.0 are built and tested against.
@@ -34,7 +33,6 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 
-androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }

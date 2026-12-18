@@ -66,7 +66,6 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor)
 
     implementation(libs.hilt.android)
-    implementation(libs.androidx.work.runtime.ktx)
     ksp(libs.hilt.compiler)
     // Upgrades the metadata reader inside Hilt's processor so it understands Kotlin 2.5 classes.
     // Remove once a newer Hilt release ships an updated kotlin-metadata-jvm.

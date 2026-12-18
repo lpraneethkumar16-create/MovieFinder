@@ -8,8 +8,11 @@ import com.praneeth.moviefinder.domain.common.ErrorType
 import com.praneeth.moviefinder.domain.repo.MovieRepository
 import retrofit2.HttpException
 import java.io.IOException
+import javax.inject.Inject
 
-class MovieRepositoryImpl(private val api: OmdbApi) : MovieRepository {
+class MovieRepositoryImpl @Inject constructor(
+    private val api: OmdbApi
+) : MovieRepository {
 
     override suspend fun searchMovies(
         query: String,
