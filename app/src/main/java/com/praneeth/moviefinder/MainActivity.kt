@@ -10,8 +10,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.praneeth.moviefinder.ui.search.SearchViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -33,7 +37,10 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize().padding(innerPadding),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("MovieFinder: Layer 0 setup works")
+                        // Temporary (Layer 4 check): replaced by SearchScreen in Layer 5.
+                        val vm: SearchViewModel = hiltViewModel()
+                        val state by vm.uiState.collectAsStateWithLifecycle()
+                        Text("loading=${state.isLoading}  movies=${state.movies.size}  error=${state.error}")
                     }
                 }
             }
