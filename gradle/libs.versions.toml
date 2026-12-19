@@ -16,6 +16,12 @@ activityCompose = "1.11.0"
 composeBom = "2025.09.01"
 # hiltViewModel() for Compose. 1.2.0 = stable Feb 2024, compiles against older SDKs (safe on 36).
 hiltNavigationCompose = "1.2.0"
+# Poster images. Coil 2.7.0 = stable 2024 release, built for older SDKs (safe on 36).
+coil = "2.7.0"
+# Type-safe Navigation Compose (@Serializable routes). 2.8.9 = stable Mar 2025, safe on SDK 36.
+navigationCompose = "2.8.9"
+# Runtime for @Serializable routes (the compiler plugin version = kotlin).
+kotlinxSerialization = "1.8.1"
 # Networking: Retrofit 3.0.0 (stable since May 2025; same API as 2.x, but built on OkHttp 4.12 instead of the
 # end-of-life OkHttp 3.14 that Retrofit 2.11 pulls in). Gson and OkHttp are pinned to the exact versions
 # Retrofit 3.0.0 / converter-gson 3.0.0 are built and tested against.
@@ -28,6 +34,9 @@ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = 
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 
 # Compose: the BOM pins compatible versions, so individual compose libs have no version.
@@ -36,6 +45,7 @@ androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }
 
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
@@ -51,3 +61,4 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

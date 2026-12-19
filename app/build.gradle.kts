@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.compose) // Compose compiler (needed since Kotlin 2.0)
     alias(libs.plugins.ksp)            // annotation processing for Hilt (faster than kapt)
     alias(libs.plugins.hilt)           // Hilt Gradle plugin: rewrites @AndroidEntryPoint classes
+    alias(libs.plugins.kotlin.serialization) // @Serializable navigation routes
 }
 
 // Read the OMDb API key from local.properties (git-ignored), so the secret never reaches GitHub.
@@ -55,11 +56,15 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)   // collectAsStateWithLifecycle()
     implementation(libs.androidx.hilt.navigation.compose)     // hiltViewModel()
+    implementation(libs.coil.compose)                         // AsyncImage for posters
+    implementation(libs.androidx.navigation.compose)          // NavHost, type-safe routes
+    implementation(libs.kotlinx.serialization.json)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.core) // Search / Favorite icons for the bottom bar
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.gson)

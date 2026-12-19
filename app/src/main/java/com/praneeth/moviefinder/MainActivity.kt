@@ -4,27 +4,30 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.praneeth.moviefinder.ui.search.SearchViewModel
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.praneeth.moviefinder.navigation.MovieFinderNavHost
+import com.praneeth.moviefinder.navigation.Screen
 import dagger.hilt.android.AndroidEntryPoint
 
-/**
- * Single-activity app: Compose screens (Layer 5) will live inside this one Activity.
- *
- * @AndroidEntryPoint lets Hilt inject into this Activity (and into ViewModels it creates
- * with hiltViewModel()). Without it, Hilt cannot reach an Android class, because the
- * system creates Activities, not us.
- */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,18 +35,45 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                Scaffold { innerPadding ->
-                    Box(
-                        modifier = Modifier.fillMaxSize().padding(innerPadding),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        // Temporary (Layer 4 check): replaced by SearchScreen in Layer 5.
-                        val vm: SearchViewModel = hiltViewModel()
-                        val state by vm.uiState.collectAsStateWithLifecycle()
-                        Text("loading=${state.isLoading}  movies=${state.movies.size}  error=${state.error}")
-                    }
+                val navController = rememberNavController()
+                Scaffold(bottomBar = { BottomBar(navController) }) { innerPadding ->
+                    MovieFinderNavHost(
+                        navController = navController,
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
+        }
+    }
+}
+
+private data class BottomTab(val route: Screen, val label: String, val icon: ImageVector)
+
+private val bottomTabs = listOf(
+    BottomTab(Screen.Search, "Search", Icons.Filled.Search),
+    BottomTab(Screen.Favorites, "Favorites", Icons.Filled.Favorite)
+)
+
+@Composable
+private fun BottomBar(navController: NavHostController) {
+    val currentEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = currentEntry?.destination
+
+    NavigationBar {
+        bottomTabs.forEach { tab ->
+            val selected = currentDestination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true
+            NavigationBarItem(
+                selected = selected,
+                onClick = {
+                    navController.navigate(tab.route) {
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = { Icon(tab.icon, contentDescription = tab.label) },
+                label = { Text(tab.label) }
+            )
         }
     }
 }
